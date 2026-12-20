@@ -23,6 +23,7 @@
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -72,14 +73,25 @@ a {
   transform-origin: left center;
 }
 
-/* Header */
+/* Header (Fixed at top so it never scrolls away) */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
-  background: rgba(23, 32, 30, 0.88);
-  backdrop-filter: blur(12px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 250;
+  background: rgba(23, 32, 30, 0.92);
+  background: #17201e;
   border-bottom: 1px solid var(--border);
+}
+
+main {
+  padding-top: 76px;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
 }
 
 .nav-inner {
@@ -425,6 +437,14 @@ a {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-muted);
+}
+
+.skill-icon-img {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .skill-percent {
@@ -869,4 +889,188 @@ a {
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* Ambient scroll depth layer */
+.ambient-depth-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.depth-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.12;
+}
+
+.depth-orb--orange {
+  width: 440px;
+  height: 440px;
+  top: 12%;
+  right: -120px;
+  background: #f97316;
+}
+
+.depth-orb--teal {
+  width: 520px;
+  height: 520px;
+  bottom: 8%;
+  left: -160px;
+  background: #2dd4bf;
+}
+
+main,
+.site-footer,
+.marquee-band {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 500;
+  background: rgba(23, 32, 30, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+/* Pop-out Breakout Portraits (image_057413.png style) */
+.hero-section {
+  padding: 4.5rem 0 4.8rem;
+  overflow: visible;
+}
+
+.portrait-breakout {
+  position: relative;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  display: grid;
+  place-items: end center;
+  will-change: transform;
+}
+
+.portrait-breakout--hero {
+  aspect-ratio: 1 / 1.08;
+}
+
+.portrait-breakout--about {
+  width: min(100%, 410px);
+  aspect-ratio: 4 / 5.15;
+}
+
+.portrait-backdrop {
+  position: absolute;
+  inset: 14% 3% 0;
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.09), var(--surface) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  will-change: transform;
+}
+
+.portrait-backdrop--circle {
+  border-radius: 50%;
+  inset: 16% 2% 0;
+}
+
+.portrait-backdrop--arch {
+  border-radius: 215px 215px 24px 24px;
+  inset: 15% 4% 0;
+}
+
+.portrait-cutout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  height: 110%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: bottom center;
+  pointer-events: none;
+  will-change: transform, filter;
+}
+
+.portrait-cutout--hero {
+  filter: grayscale(100%) contrast(1.12) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.65));
+}
+
+.portrait-cutout--about {
+  transform-origin: bottom center;
+  filter: contrast(1.06) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.58));
+}
+
+/* Enhanced 3D-feel cards & skill rings on scroll */
+.skill-item {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+
+.project-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.marquee-track {
+  gap: 2.6rem;
+  font-size: 0.94rem;
+}
+
+/* Topographic contour background inside Hero (transparent overlay on green #17201e) */
+.hero-section {
+  position: relative;
+  overflow: visible;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.topo-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* Hero portrait: crisp circular-arc bottom clip matching backdrop, head & shoulders break out above (no gradient fade) */
+.portrait-cutout--hero {
+  /* Bottom half matches .portrait-backdrop--circle (inset: 16% 2% 0; border-radius: 50%) */
+  clip-path: path('M 0,0 L 440,0 L 440,260 C 440,380 350,475 220,475 C 90,475 0,380 0,260 Z');
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Use responsive radial bottom-arc clip on Hero portrait via border-radius bottom container technique */
+.portrait-breakout--hero {
+  overflow: hidden;
+  border-radius: 0 0 220px 220px;
+}
+
+.portrait-cutout--hero {
+  clip-path: none;
+}
+
+/* About portrait: no bottom gradient mask */
+.portrait-cutout--about {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Align AULA & ERAMARKET UI/UX thumbnails to the left so main mobile mockup stays visible */
+.project-card--align-left .project-thumb img {
+  object-position: left center;
 }

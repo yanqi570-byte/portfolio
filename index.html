@@ -35,9 +35,14 @@
     </div>
   </header>
 
+  <div class="ambient-depth-layer" id="ambientDepthLayer" aria-hidden="true">
+    <span class="depth-orb depth-orb--orange"></span>
+    <span class="depth-orb depth-orb--teal"></span>
+  </div>
   <main>
     <!-- 1. Hero Section (Scroll Scale + Color-Block Wipe Text Reveal) -->
     <section class="hero-section" id="home">
+      <canvas class="topo-canvas" id="topoCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-content" id="heroContent">
           <p class="hero-greeting">
@@ -75,13 +80,14 @@
 
           <div class="btn-group hero-fade">
             <a href="#contact" class="btn btn-primary">Contact Me</a>
-            <a href="assets/Khoo_Zee_Jian_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
+            <a href="assets/KHOO ZEE JIAN RESUME.pdf" class="btn btn-outline" download>Download Resume</a>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="portrait-circle" id="heroPortraitWrap">
-            <img src="assets/profile-hero.png" alt="Portrait of Khoo Zee Jian" id="heroPortraitImg"
+          <div class="portrait-breakout portrait-breakout--hero" id="heroPortraitWrap">
+            <div class="portrait-backdrop portrait-backdrop--circle" aria-hidden="true"></div>
+            <img src="assets/profile-hero.png" alt="Portrait of Khoo Zee Jian" id="heroPortraitImg" class="portrait-cutout portrait-cutout--hero"
                  onerror="this.style.display='none'; this.parentElement.classList.add('img-placeholder');" />
             <span class="placeholder-label">Put image at<br>assets/profile-hero.png</span>
           </div>
@@ -117,8 +123,9 @@
 
         <div class="about-grid">
           <div class="about-visual">
-            <div class="portrait-arch" id="aboutPortraitWrap">
-              <img src="assets/profile-about.png" alt="Khoo Zee Jian portrait" id="aboutPortraitImg"
+            <div class="portrait-breakout portrait-breakout--about" id="aboutPortraitWrap">
+              <div class="portrait-backdrop portrait-backdrop--arch" aria-hidden="true"></div>
+              <img src="assets/profile-about.png" alt="Khoo Zee Jian portrait" id="aboutPortraitImg" class="portrait-cutout portrait-cutout--about"
                    onerror="this.style.display='none'; this.parentElement.classList.add('img-placeholder');" />
               <span class="placeholder-label">Put image at<br>assets/profile-about.png</span>
             </div>
@@ -128,7 +135,7 @@
             <p class="about-text">
               I’m Khoo Zee Jian, a Media Design student and multidisciplinary designer focused on turning creative ideas into expressive digital experiences. Rather than ultra-minimalism, I lean toward layered, structure-driven, and element-rich visuals—using geometric shapes, modular cards, and dynamic motion to build depth while keeping navigation clear. Whether in UI/UX, 3D modeling, or visual storytelling, I enjoy crafting work with personality and rhythm.
             </p>
-            <a href="assets/Khoo_Zee_Jian_Resume.pdf" class="btn btn-primary btn-icon" download>
+            <a href="assets/KHOO ZEE JIAN RESUME.pdf" class="btn btn-primary btn-icon" download>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -160,7 +167,7 @@
                 <circle class="ring-track" cx="50" cy="50" r="44"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="44"></circle>
               </svg>
-              <span class="skill-badge">Fg</span>
+              <img src="assets/Figma.png" alt="Figma" class="skill-icon-img" />
             </div>
             <p class="skill-percent"><span class="skill-num">85</span>%</p>
             <h3 class="skill-name">Figma</h3>
@@ -172,7 +179,7 @@
                 <circle class="ring-track" cx="50" cy="50" r="44"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="44"></circle>
               </svg>
-              <span class="skill-badge">Bl</span>
+              <img src="assets/Blender.png" alt="Blender" class="skill-icon-img" />
             </div>
             <p class="skill-percent"><span class="skill-num">80</span>%</p>
             <h3 class="skill-name">Blender</h3>
@@ -184,7 +191,7 @@
                 <circle class="ring-track" cx="50" cy="50" r="44"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="44"></circle>
               </svg>
-              <span class="skill-badge">Ps</span>
+              <img src="assets/Ps.png" alt="Adobe Photoshop" class="skill-icon-img" />
             </div>
             <p class="skill-percent"><span class="skill-num">85</span>%</p>
             <h3 class="skill-name">Adobe Photoshop</h3>
@@ -196,7 +203,7 @@
                 <circle class="ring-track" cx="50" cy="50" r="44"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="44"></circle>
               </svg>
-              <span class="skill-badge">Ai</span>
+              <img src="assets/Ai.png" alt="Adobe Illustrator" class="skill-icon-img" />
             </div>
             <p class="skill-percent"><span class="skill-num">70</span>%</p>
             <h3 class="skill-name">Adobe Illustrator</h3>
@@ -208,7 +215,7 @@
                 <circle class="ring-track" cx="50" cy="50" r="44"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="44"></circle>
               </svg>
-              <span class="skill-badge">Ae</span>
+              <img src="assets/Ae.png" alt="Adobe After Effects" class="skill-icon-img" />
             </div>
             <p class="skill-percent"><span class="skill-num">50</span>%</p>
             <h3 class="skill-name">Adobe After Effects</h3>
@@ -238,7 +245,7 @@
         </div>
 
         <div class="portfolio-grid" id="portfolioGrid">
-          <article class="project-card" data-category="ui-ux" data-project="aula" tabindex="0" role="button" aria-label="View AULA Mobile Storefront details">
+          <article class="project-card project-card--align-left" data-category="ui-ux" data-project="aula" tabindex="0" role="button" aria-label="View AULA Mobile Storefront details">
             <div class="project-thumb">
               <img src="assets/project-aula.png" alt="AULA Mobile Storefront"
                    onerror="this.style.display='none'; this.parentElement.classList.add('img-placeholder');" />
@@ -277,7 +284,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="ui-ux" data-project="eramarket" tabindex="0" role="button" aria-label="View ERAMARKET App details">
+          <article class="project-card project-card--align-left" data-category="ui-ux" data-project="eramarket" tabindex="0" role="button" aria-label="View ERAMARKET App details">
             <div class="project-thumb">
               <img src="assets/project-eramarket.png" alt="ERAMARKET App"
                    onerror="this.style.display='none'; this.parentElement.classList.add('img-placeholder');" />
@@ -333,7 +340,6 @@
 
         <div class="testimonials-grid">
           <article class="testimonial-card reveal-once">
-            <div class="quote-icon" aria-hidden="true">“</div>
             <h3 class="testimonial-author">X.Z</h3>
             <p class="testimonial-text">
               “Always brings fresh, memorable angles to a brief—turning ordinary concepts into ideas with real personality.”
@@ -341,7 +347,6 @@
           </article>
 
           <article class="testimonial-card reveal-once">
-            <div class="quote-icon" aria-hidden="true">“</div>
             <h3 class="testimonial-author">Lecturer</h3>
             <p class="testimonial-text">
               “Strong command of grids, spacing, and layering; even dense information stays structured and easy to scan.”
@@ -349,7 +354,6 @@
           </article>
 
           <article class="testimonial-card reveal-once">
-            <div class="quote-icon" aria-hidden="true">“</div>
             <h3 class="testimonial-author">Vincent</h3>
             <p class="testimonial-text">
               “Easy to collaborate with—takes feedback calmly, adjusts quickly, and keeps revisions moving without losing the core direction.”
@@ -467,7 +471,6 @@
   </div>
 
   <!-- Smooth Scroll & Animation CDNs (with graceful fallback in main.js) -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/main.js" defer></script>
